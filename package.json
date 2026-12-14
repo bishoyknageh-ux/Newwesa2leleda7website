@@ -1,0 +1,22 @@
+{
+  "name": "wsa2l-el-eda7",
+  "private": true,
+  "type": "module",
+  "description": "خدمة وسائل الإيضاح – كنيسة مار مرقس الرسول بالجيزة: inventory & rental booking",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "dev:api": "node backend/src/server.js",
+    "dev:web": "cd frontend && npm run dev",
+    "import:excel": "node scripts/excel_importer/import.js",
+    "migrate:old": "node scripts/migrate_old/migrate.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
