@@ -92,6 +92,10 @@ alter table app_users enable row level security;
 alter table items     enable row level security;
 alter table orders    enable row level security;
 revoke all on items_live, items, orders, app_users from anon, authenticated;
+-- The backend's service role needs explicit access (projects may not auto-grant new tables).
+grant usage on schema public to service_role;
+grant all on items_live, items, orders, app_users to service_role;
+grant execute on function create_order(uuid, uuid, int, date, int, int, text) to service_role;
 revoke all on function create_order(uuid, uuid, int, date, int, int, text) from public, anon, authenticated;
 
 -- ── Photo bucket (public read; uploads only through the backend) ────────
