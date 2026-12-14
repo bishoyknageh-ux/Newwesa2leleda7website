@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 export const BUCKET = 'item-photos';
 
 export function client() {
-  const { SUPABASE_URL, SUPABASE_SERVICE_KEY } = process.env;
+  const SUPABASE_URL = process.env.SUPABASE_URL, SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
     console.error('❌ ضيف SUPABASE_URL و SUPABASE_SERVICE_KEY في ملف .env في فولدر المشروع');
     process.exit(1);

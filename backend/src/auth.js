@@ -1,7 +1,10 @@
 import jwt from 'jsonwebtoken';
+import crypto from 'node:crypto';
 import { supabase } from './db.js';
 
-const SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-me';
+// JWT_SECRET is optional: if it isn't set, a secret is derived from the service key (never sent anywhere).
+const SERVICE = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || 'dev-only';
+const SECRET = process.env.JWT_SECRET || crypto.createHmac('sha256', SERVICE).update('wsa2l-jwt-v1').digest('hex');
 const TOKEN_DAYS = 120; // long sessions: servants of all ages shouldn't have to log in often
 
 export const signToken = (user) => jwt.sign({ sub: user.id }, SECRET, { expiresIn: `${TOKEN_DAYS}d` });

@@ -1,7 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
-const url = process.env.SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_KEY;
+const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+// SUPABASE_SERVICE_ROLE_KEY is the name the Supabase ↔ Vercel integration uses.
+const key = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) console.warn('⚠️  SUPABASE_URL / SUPABASE_SERVICE_KEY are not set');
 
 export const supabase = createClient(url || 'http://localhost', key || 'missing', {
