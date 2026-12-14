@@ -42,7 +42,7 @@ export default function AuthModal({ onClose, onDone, startTab = 'login' }) {
             <div className="grid grid-cols-2 gap-2">{TITLES.map((t, i) =>
               <button type="button" key={i} onClick={() => setF({ ...f, title: i })} className={pick + 'justify-center ' + (f.title === i ? 'border-brand bg-brand-50 text-brand' : 'border-line')}>{f.title === i && <Check size={18} />}{L(t)}</button>)}</div>
           </div>
-          <Field label={T('الاسم', 'Name')}><input className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" placeholder={T('مثال: بيشوي خالد', 'e.g. Bishoy Khaled')} /></Field>
+          <Field label={T('الاسم', 'Name')}><input className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" placeholder={T('مثال: مارك بافلي', 'e.g. Mark Bavly')} /></Field>
         </>}
         <Field label={T('رقم الموبايل', 'Mobile number')}><input className={inputCls} inputMode="tel" dir="ltr" autoComplete="tel" value={f.phone} onChange={set('phone')} placeholder="01xxxxxxxxx" /></Field>
         <Field label={T('كلمة السر', 'Password')}><input className={inputCls} type="password" autoComplete={tab === 'reg' ? 'new-password' : 'current-password'} value={f.pw} onChange={set('pw')} /></Field>
