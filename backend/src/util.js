@@ -22,4 +22,8 @@ export const validBooking = ({ quantity, date, start, end }) => {
   return null;
 };
 
-export const cleanPhone = (p) => String(p || '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g, '');
+/** Normalise Egyptian mobiles: +201xxxxxxxxx, 00201xxxxxxxxx, 201xxxxxxxxx and 01xxxxxxxxx are the same number. */
+export const cleanPhone = (p) => String(p || '')
+  .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[^\d+]/g, '')
+  .replace(/^(?:\+|00)?20(?=1\d{9}$)/, '0');
